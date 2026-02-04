@@ -25,6 +25,8 @@ create table templates
     template_id BIGINT AUTO_INCREMENT comment '模板ID',
     template_name VARCHAR(100) NOT NULL comment '模板名',
     type int NOT NULL comment '模板类型 1:澳门 2:香港 3:快8',
+    logo1 varchar(255) DEFAULT NULL COMMENT 'logo1',
+    logo2 varchar(255) DEFAULT NULL COMMENT 'logo2',
     primary key (template_id)
 )engine=innodb auto_increment=1 comment = '模板表';
 
@@ -109,6 +111,19 @@ CREATE TABLE site_pic
     link VARCHAR(1024) NOT NULL comment '跳转地址',
     primary key (id)
 )engine=innodb auto_increment=1 comment = '图库链接';
+
+-- ----------------------------
+-- 9、预测
+-- ----------------------------
+drop table if exists predict;
+CREATE TABLE predict
+(
+    id BIGINT AUTO_INCREMENT ,
+    sections_id BIGINT NOT NULL comment '板块ID',
+    name VARCHAR(100) default NULL comment '预测',
+    link VARCHAR(1024) NOT NULL comment '跳转地址',
+    primary key (id)
+)engine=innodb auto_increment=1 comment = '预测';
 
 
 INSERT INTO site_sections (id, site_id, template_id, name, type, sort) VALUES (1, 1, 1, '预测', 1, 1);
